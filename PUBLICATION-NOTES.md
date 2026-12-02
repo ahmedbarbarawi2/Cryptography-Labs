@@ -7,3 +7,5 @@ Excluded: GmailSender, SendSms, maincrypto (external integrations and potential 
 AES known-answer vectors and mode round trips were checked locally after the padding and trace fixes. Additional input guards are included. Other modules have reproducible commands and expected examples, not a claim of complete end-to-end verification.
 
 Current tree cleanup does not remove previous Git commits or forks. Revoke any previously exposed credentials at their providers and audit Git history, including old binaries. Never commit private inputs, keys or environment files.
+
+A local compilation and representative classical-cipher checks also identified a Vigenere decryption loop using plaintext length. Both decryption loops now use ciphertext length.

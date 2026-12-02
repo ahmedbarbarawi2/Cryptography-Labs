@@ -159,7 +159,7 @@ public class Vigenere {
 		}
 		File file = new File(path);
 		try (PrintWriter writer = new PrintWriter(java.nio.file.Files.newBufferedWriter(file.toPath(), java.nio.charset.StandardCharsets.UTF_8, java.nio.file.StandardOpenOption.CREATE_NEW, java.nio.file.StandardOpenOption.WRITE));) {
-			for (int i=0;i<plaintext.size();i++) {
+			for (int i=0;i<ciphertext.size();i++) {
 				char cipher =(char)( mymod((ciphertext.get(i)-Key.get(i)),26)+'a');
 				writer.write(cipher);
 				
@@ -174,7 +174,7 @@ public class Vigenere {
 	}
 
 	public void decryptiontoconsol ()  {
-			for (int i=0;i<plaintext.size();i++) {
+			for (int i=0;i<ciphertext.size();i++) {
 				char cipher = (char)(mymod((ciphertext.get(i)-Key.get(i)),26)+'a');
 				System.out.print(cipher);
 				
