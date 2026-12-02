@@ -45,7 +45,7 @@ The script uses temporary build output and exits on a failed assertion. No servi
 | DES (public 64-bit key) | 0123456789ABCDEF | 85E813540F0AB405 |
 | AES-128 (public ascending-byte key) | 00112233445566778899AABBCCDDEEFF | 69C4E0D86A7B0430D8CDB78070B4C55A |
 
-Exact demonstration keys and commands are in the corresponding lab guides. Expected outputs are not a claim that the current branch has passed continuous integration.
+The AES implementations additionally passed 60 checks on source files whose Git blob hashes matched the published code. Exact demonstration keys and commands are in the corresponding lab guides. Expected outputs are not a claim that the current branch has passed continuous integration.
 
 ## Security and verification
 

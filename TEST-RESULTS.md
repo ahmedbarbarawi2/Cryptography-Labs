@@ -18,3 +18,15 @@ The seeded Hill extension has a runnable assertion but was not executed locally 
 ## Current branch verification
 
 Added `bash scripts/test-all-labs.sh` to compile every Java source using the Java 17 target and run representative known-answer, round-trip, edge-case and text-count checks. A direct checkout was blocked by unavailable GitHub DNS in the execution environment; this review inspected remote source files and added tests, but does not assert that the new script has passed on the current branch. Run the script locally for a fresh verification.
+
+### Independently verified source files
+
+The review reconstructed the published AES128.java, AES192.java and Kasiski.java from the original coursework and confirmed their Git blob SHA-1 hashes exactly match the published files. They were compiled with OpenJDK 21 using the Java 17 release target.
+
+| Verified check | Result |
+| --- | --- |
+| AES-128/192 × ECB/CBC/CFB × 9 message lengths (0, 1, 15, 16, 17, 31, 32, 33, 64 bytes), round trips and byte-for-byte comparison with JCA | 54 passed |
+| AES hex parser: three malformed inputs per key size | 6 passed |
+| Kasiski repeated input, no repeated trigrams, mixed-case/punctuation and reuse of a single instance | Observed expected candidate/no-repeat/candidate outputs |
+
+The AES audit code is in tests/aes/Audit.java; the Kasiski repeatability demo is in tests/classical/KasiskiAudit.java. The fixed test PRNG is used only to produce reproducible test bytes, never real secrets. Full-tree test execution remains unverified.

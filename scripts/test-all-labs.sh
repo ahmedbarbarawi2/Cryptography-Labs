@@ -3,7 +3,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 build="$(mktemp -d)"
 trap 'rm -rf "$build"' EXIT
-find labs -name '*.java' -print0 | xargs -0 javac --release 17 -encoding UTF-8 -d "$build"
+find labs tests -name '*.java' -print0 | xargs -0 javac --release 17 -encoding UTF-8 -d "$build"
 run() { java -cp "$build" "$@"; }
 expect() {
   local expected="$1"; shift
@@ -15,7 +15,7 @@ expect() {
   fi
   printf 'PASS: %s\n' "$*"
 }
-for main in aes.Main des.Main playfair.Playfair columnar.Colomnar vernam.Vernam diffiehellman.DifieHeliman classical.ExtendedShift hill.SeedDemo; do
+for main in aes.Main aes.Audit des.Main playfair.Playfair columnar.Colomnar vernam.Vernam diffiehellman.DifieHeliman classical.ExtendedShift hill.SeedDemo; do
   printf '\n== %s ==\n' "$main"
   run "$main"
 done
@@ -33,6 +33,9 @@ run classical.Main brute Khoor | grep -F 'Hello' >/dev/null
 run classical.Main frequency '123' | grep -F 'No letters to analyze.' >/dev/null
 run classical.Main kasiski abc | grep -F 'No repeated trigrams.' >/dev/null
 run classical.Main kasiski abcxyzabcxyzabc | grep -E 'Candidate plaintext \(heuristic\): [a-z]+' >/dev/null
+kasiski="$(run classical.KasiskiAudit)"
+[[ "$(grep -cF 'Candidate plaintext (heuristic): eeeeeeeeeeeeeee' <<<"$kasiski")" == 2 ]]
+grep -F 'No repeated trigrams.' <<<"$kasiski" >/dev/null
 counts="$(run textanalysis.Driver labs/text-analysis/examples/sample.txt)"
 grep -Fx 'Lines: 2' <<<"$counts" >/dev/null
 grep -Fx 'Words: 4' <<<"$counts" >/dev/null
