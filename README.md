@@ -1,56 +1,29 @@
-# Classical Ciphers Java
+# Cryptography Labs — Java
 
-A Java implementation of several classical cryptographic algorithms.
+Academic cryptography portfolio | Birzeit University
 
-This project was developed for educational purposes to understand the basic principles of classical cryptography, encryption, decryption, and cryptanalysis.
+Consolidated Java coursework covering text analysis, classical ciphers, Hill cipher, cryptanalysis and AES. Original algorithm implementations are preserved where practical, with portable examples and documented corrections.
 
-## Implemented Algorithms
+| Lab | Topics |
+| --- | --- |
+| [Text analysis](labs/text-analysis/README.md) | Line, word and letter counts; frequency analysis |
+| [Classical ciphers](labs/classical-ciphers/README.md) | Additive, monoalphabetic, Vigenere, Rail Fence, exhaustive toy-key search, Kasiski |
+| [Hill cipher](labs/hill-cipher/README.md) | 2 x 2 matrices and modular arithmetic |
+| [AES](labs/aes/README.md) | AES-128/192, key expansion, ECB, CBC, CFB |
 
-### 1. Additive Cipher
-A substitution cipher that shifts each letter by a fixed numerical key.
+## Quick start
 
-### 2. Monoalphabetic Substitution Cipher
-A substitution cipher that replaces each letter with another letter according to a substitution mapping.
+JDK 17 or newer. No external libraries, email services or API credentials required.
 
-### 3. Vigenère Cipher
-A polyalphabetic substitution cipher that uses a keyword to encrypt and decrypt text.
+```bash
+javac -d build labs/aes/src/aes/*.java
+java -cp build aes.Main
+```
 
-### 4. Rail Fence Cipher
-A transposition cipher that rearranges characters using a zigzag pattern.
+Each lab has independent source, commands, examples and limitations. More labs can be added in the labs directory.
 
-### 5. Brute Force
-Attempts to recover plaintext by trying all possible keys.
+## Security
 
-### 6. Kasiski Examination
-A cryptanalysis technique used to analyze repeated sequences in Vigenère ciphertext and estimate the key length.
+Educational use only. Classical ciphers are insecure. ECB leaks patterns; CBC and CFB alone provide no authentication. For production use vetted authenticated encryption such as AES-GCM with correct nonce management. Do not use these implementations for real secrets.
 
-### 7. Statistical Analysis
-Uses letter-frequency analysis to help study and analyze encrypted text.
-
-### 8. Main
-The main class used to run the project and access the implemented cryptographic algorithms.
-
-## Features
-
-- Encryption and decryption.
-- Support for uppercase and lowercase letters.
-- Preservation of spaces and special characters.
-- Console input and output.
-- File input and output.
-- Brute-force analysis.
-- Statistical analysis.
-- Kasiski examination.
-- Multiple classical cipher implementations.
-
-## Project Structure
-
-```text
-Classical-Ciphers-Java/
-├── Additve_cipher.java
-├── BruteForce.java
-├── Kasiski.java
-├── Main.java
-├── Monoalphabetic_Substitution_Cipher.java
-├── RailFence.java
-├── Statical_Analysis.java
-└── Vigenere.java
+[Publication notes](PUBLICATION-NOTES.md)
