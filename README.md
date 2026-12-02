@@ -2,7 +2,7 @@
 
 Academic cryptography portfolio | Birzeit University
 
-Consolidated Java coursework covering text analysis, classical ciphers, Hill cipher, cryptanalysis DES, AES, Vernam and key agreement. Original algorithm implementations are preserved where practical, with portable examples and documented corrections.
+Consolidated Java coursework covering text analysis, classical ciphers, Hill cipher, cryptanalysis, DES, AES, Vernam and key agreement. Original algorithm implementations are preserved where practical, with portable examples and documented corrections.
 
 | Lab | Topics |
 | --- | --- |
@@ -29,7 +29,7 @@ Each lab has independent source, commands, examples and limitations. More labs c
 
 ## Additional lab checks
 
-Run `bash scripts/test-new-labs.sh` from the root to compile and execute the new lab demos. This script is a reproducibility aid, not a CI status badge.
+Run `bash scripts/test-new-labs.sh` from the root to compile and execute the new lab demos. This script is a reproducibility aid, not a CI status badge. See [local verification results](TEST-RESULTS.md).
 
 ## Security
 
