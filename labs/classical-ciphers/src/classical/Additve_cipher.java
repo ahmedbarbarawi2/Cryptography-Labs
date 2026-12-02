@@ -15,31 +15,12 @@ public class Additve_cipher {
 	static  ArrayList<Character>small_capital = new ArrayList<>();
 	static int key ;
 	public static int postive(int shift) {
-		for(int i=0;i<26;i++) {
-			if (shift<0)
-				shift+=26;
-			else
-				return shift;
-		}
-		
-		return 0;
-	}
-	public static int mymod (int x , int y) {	
-		while(x>=0&&y>=0) {
-			x=x%y;
-			if (x<y) {
-			return x ;
-			}
-		}
-		while(x<0) {
-		if (x<0) {
-			x+=y;
-			
-		}
-		
-		}
-		return x;
-	}
+        return Math.floorMod(shift, 26);
+    }
+	public static int mymod (int x , int y) {
+        if (y <= 0) throw new IllegalArgumentException("Modulus must be positive");
+        return Math.floorMod(x, y);
+    }
 	public static String read_seed() {
 		 String lastLine = "";
 		    try (Scanner scanner = new Scanner(new File("plaintext.txt"))) {

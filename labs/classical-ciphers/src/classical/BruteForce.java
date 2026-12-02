@@ -15,21 +15,9 @@ public class BruteForce {
 	static ArrayList<Integer> BruteForce_ciphertext = new ArrayList<>();
 
 	public static int mymod(int x, int y) {
-		while (x >= 0 && y >= 0) {
-			x = x % y;
-			if (x < y) {
-				return x;
-			}
-		}
-		while (x < 0) {
-			if (x < 0) {
-				x += y;
-
-			}
-
-		}
-		return x;
-	}
+        if (y <= 0) throw new IllegalArgumentException("Modulus must be positive");
+        return Math.floorMod(x, y);
+    }
 
 	public static void readciphertextfromconsole(String text) {
 		Scanner input = new Scanner(text);
@@ -92,15 +80,8 @@ public class BruteForce {
 	}
 
 	public static int postive(int shift) {
-		for (int i = 0; i < 26; i++) {
-			if (shift < 0)
-				shift += 26;
-			else
-				return shift;
-		}
-
-		return 0;
-	}
+        return Math.floorMod(shift, 26);
+    }
 
 	public static void count_chars_ToFile() {
 		int count = 0;
@@ -116,7 +97,7 @@ public class BruteForce {
 			while (input.hasNextLine()) {
 
 				String Line = input.nextLine();
-				Line.toLowerCase();
+				Line = Line.toLowerCase(java.util.Locale.ROOT);
 				for (int i = 0; i < Line.length(); i++) {
 					count++;
 				}
@@ -141,7 +122,7 @@ public class BruteForce {
 				writer.println("The number of charchters: " + count);
 				for (int i = 0; i < characters.length; i++) {
 
-					double percentege = (double) char_count[i] / count;
+					double percentege = count == 0 ? 0 : (double) char_count[i] / count;
 					writer.println("the character: " + characters[i] + " the redundancy: " + char_count[i]
 							+ " the percentege: " + (float) percentege * 100 + "%");
 					if (char_count[i] > maxCount) {
@@ -174,7 +155,7 @@ public class BruteForce {
 			while (input.hasNextLine()) {
 
 				String Line = input.nextLine();
-				Line.toLowerCase();
+				Line = Line.toLowerCase(java.util.Locale.ROOT);
 				for (int i = 0; i < Line.length(); i++) {
 					count++;
 				}
@@ -195,7 +176,7 @@ public class BruteForce {
 			System.out.println("The number of charchters: " + count);
 			for (int i = 0; i < characters.length; i++) {
 
-				double percentege = (double) char_count[i] / count;
+				double percentege = count == 0 ? 0 : (double) char_count[i] / count;
 				System.out.println("the character: " + characters[i] + " the redundancy: " + char_count[i]
 						+ " the percentege: " + (float) percentege * 100 + "%");
 				if (char_count[i] > maxCount) {

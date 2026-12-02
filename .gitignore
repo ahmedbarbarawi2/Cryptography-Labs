@@ -28,3 +28,10 @@ output/
 *.log
 .DS_Store
 Thumbs.db
+
+# Generated cryptanalysis reports and credential stores
+Analysis.txt
+bruteforce.txt
+*.token
+*.credentials
+secrets/

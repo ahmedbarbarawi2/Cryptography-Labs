@@ -14,3 +14,7 @@ The following representative checks passed on locally reconstructed Java impleme
 Public test outputs: DES 85E813540F0AB405; Playfair bmodzbxdnabekudmuixmmouvif; Columnar bfdaecg; Vernam 49474f484a; Diffie–Hellman shared toy value 2.
 
 The seeded Hill extension has a runnable assertion but was not executed locally in this verification round. Run `bash scripts/test-new-labs.sh` from a local checkout to compile and test the published additions together. This is representative functional testing, not a cryptographic security audit.
+
+## Current branch verification
+
+Added `bash scripts/test-all-labs.sh` to compile every Java source using the Java 17 target and run representative known-answer, round-trip, edge-case and text-count checks. A direct checkout was blocked by unavailable GitHub DNS in the execution environment; this review inspected remote source files and added tests, but does not assert that the new script has passed on the current branch. Run the script locally for a fresh verification.

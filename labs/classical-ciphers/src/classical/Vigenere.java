@@ -185,21 +185,9 @@ public class Vigenere {
 		
  
 
-	public static int mymod (int x , int y) {	
-	while(x>=0&&y>=0) {
-		x=x%y;
-		if (x<y) {
-		return x ;
-		}
-	}
-	while(x<0) {
-	if (x<0) {
-		x+=y;
-		
-	}
-	
-	}
-	return x;
-}
+	public static int mymod (int x , int y) {
+        if (y <= 0) throw new IllegalArgumentException("Modulus must be positive");
+        return Math.floorMod(x, y);
+    }
 
 }

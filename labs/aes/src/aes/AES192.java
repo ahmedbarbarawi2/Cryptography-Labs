@@ -63,6 +63,8 @@ public class AES192 {
     }
 
     public static byte[] hexToBytes(String hex) {
+        if (hex == null || (hex.length() & 1) != 0 || !hex.matches("[0-9a-fA-F]*"))
+            throw new IllegalArgumentException("Expected an even-length hexadecimal string");
         byte[] out = new byte[hex.length() / 2];
         for (int i = 0; i < hex.length(); i += 2)
             out[i / 2] = (byte) Integer.parseInt(hex.substring(i, i + 2), 16);

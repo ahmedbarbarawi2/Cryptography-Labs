@@ -24,7 +24,12 @@ public class Kasiski {
 
 				String word = cipher;
 				word = word.toLowerCase();
-				for (int i = 0; i < word.length(); i++) {
+				ciphertext.clear();
+                Strings.clear();
+                freq.clear();
+                keys.clear();
+                word = word.replaceAll("[^a-z]", "");
+                for (int i = 0; i < word.length(); i++) {
 					char c = word.charAt(i);
 					ciphertext.add(c);
 				}
@@ -95,8 +100,10 @@ public class Kasiski {
 	    for (int i = 0; i < keys.size(); i++) {
 	        Kasiski kasiski = keys.get(i);
 	        if (kasiski.index.size() >= 2) {
-	            int diff = kasiski.index.get(1) - kasiski.index.get(0);
-	            if (diff > 0) GCD.add(diff);
+	            for (int j = 1; j < kasiski.index.size(); j++) {
+                    int diff = kasiski.index.get(j) - kasiski.index.get(j - 1);
+                    if (diff > 0) GCD.add(diff);
+                }
 	        }
 	    }
 
@@ -148,7 +155,10 @@ public class Kasiski {
 	    System.out.println();
 
 
-	    System.out.println("Decrypted text: " + plaintext.toString());
+	    for (int i = 0; i < cipher.length(); i++) {
+            plaintext.append((char) ('a' + Math.floorMod(cipher.charAt(i) - key[i % keyLength], 26)));
+        }
+        System.out.println("Candidate plaintext (heuristic): " + plaintext);
 	}
 
 	public static char statisticalAnalysisColumn(String column) {
@@ -158,7 +168,7 @@ public class Kasiski {
 
 	    for (int i = 0; i < column.length(); i++) {
 	        char ch = column.charAt(i);
-	        freq[ch - 'a']++;
+	        if (ch >= 'a' && ch <= 'z') freq[ch - 'a']++;
 	    }
 
 	    int maxCount = 0;

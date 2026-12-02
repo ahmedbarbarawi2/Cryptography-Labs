@@ -1,38 +1,54 @@
-# Cryptography Labs — Java
+# Cryptography Labs
 
-Academic cryptography portfolio | Birzeit University
+Practical Java implementations of cryptographic algorithms, cryptanalysis and key agreement. Each module includes source code, an explanation of the algorithm, build commands, reproducible examples and security limitations.
 
-Consolidated Java coursework covering text analysis, classical ciphers, Hill cipher, cryptanalysis, DES, AES, Vernam and key agreement. Original algorithm implementations are preserved where practical, with portable examples and documented corrections.
+**Java 17+ · Standard library only · Offline demonstrations**
 
-| Lab | Topics |
+## Explore the labs
+
+| Lab | What you can learn |
 | --- | --- |
-| [Text analysis](labs/text-analysis/README.md) | Line, word and letter counts; frequency analysis |
-| [Classical ciphers](labs/classical-ciphers/README.md) | Additive, extended shift, monoalphabetic, Vigenere, Rail Fence, exhaustive toy-key search, Kasiski |
-| [Hill cipher](labs/hill-cipher/README.md) | 2 x 2 matrices, modular arithmetic, seeded invertible matrices |
-| [AES](labs/aes/README.md) | AES-128/192, key expansion, ECB, CBC, CFB |
-| [DES](labs/des/README.md) | PC-1, PC-2, Feistel rounds, S-boxes |
-| [Playfair](labs/playfair/README.md) | 5×5 square, digraph substitution |
-| [Columnar transposition](labs/columnar-transposition/README.md) | Numeric column order, uneven rows |
-| [Vernam](labs/vernam/README.md) | Equal-length byte XOR |
-| [Diffie–Hellman](labs/diffie-hellman/README.md) | Modular exponentiation and toy key agreement |
+| [Text analysis](labs/text-analysis/README.md) | Letter frequencies, line and word counts |
+| [Classical ciphers](labs/classical-ciphers/README.md) | Additive, extended shift, monoalphabetic, Vigenere, Rail Fence, frequency analysis, Kasiski |
+| [Hill cipher](labs/hill-cipher/README.md) | Matrix multiplication, modular inverses and seeded keys |
+| [Playfair](labs/playfair/README.md) | Digraph substitution and a 5 x 5 key square |
+| [Columnar transposition](labs/columnar-transposition/README.md) | Column permutations and uneven rows |
+| [Vernam](labs/vernam/README.md) | Bytewise XOR and key-length constraints |
+| [DES](labs/des/README.md) | Feistel rounds, key schedule and S-boxes |
+| [AES](labs/aes/README.md) | AES-128/192, key expansion, ECB, CBC and CFB |
+| [Diffie–Hellman](labs/diffie-hellman/README.md) | Modular exponentiation and key agreement |
 
-## Quick start
+## Start here
 
-JDK 17 or newer. No external libraries, email services or API credentials required.
+From a local checkout, compile and run the AES demo:
 
 ```bash
 javac -d build labs/aes/src/aes/*.java
 java -cp build aes.Main
 ```
 
-Each lab has independent source, commands, examples and limitations. More labs can be added in the labs directory.
+To compile every Java module and execute representative checks in one command on Linux, macOS or Git Bash:
 
-## Additional lab checks
+```bash
+bash scripts/test-all-labs.sh
+```
 
-Run `bash scripts/test-new-labs.sh` from the root to compile and execute the new lab demos. This script is a reproducibility aid, not a CI status badge. See [local verification results](TEST-RESULTS.md).
+The script uses temporary build output and exits on a failed assertion. No services, credentials or third-party dependencies are required.
 
-## Security
+## Public reference examples
 
-Educational use only. Classical ciphers are insecure. ECB leaks patterns; CBC and CFB alone provide no authentication. For production use vetted authenticated encryption such as AES-GCM with correct nonce management. Do not use these implementations for real secrets.
+| Algorithm | Input | Expected output |
+| --- | --- | --- |
+| Additive (shift 3) | Hello | Khoor |
+| Vigenere (lemon) | attackatdawn | lxfopvefrnhr |
+| Hill (ddcf) | help | hiat |
+| DES (public 64-bit key) | 0123456789ABCDEF | 85E813540F0AB405 |
+| AES-128 (public ascending-byte key) | 00112233445566778899AABBCCDDEEFF | 69C4E0D86A7B0430D8CDB78070B4C55A |
 
-[Publication notes](PUBLICATION-NOTES.md)
+Exact demonstration keys and commands are in the corresponding lab guides. Expected outputs are not a claim that the current branch has passed continuous integration.
+
+## Security and verification
+
+These are educational implementations, not production cryptography. Classical ciphers and DES are obsolete. ECB leaks patterns; CBC and CFB alone do not authenticate data. Use vetted authenticated encryption for real applications. No personal plaintext, passwords, email accounts or external API credentials are required.
+
+[Verification notes](TEST-RESULTS.md) · [Publication and privacy notes](PUBLICATION-NOTES.md)
